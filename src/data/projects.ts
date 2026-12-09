@@ -48,7 +48,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Turborepo"],
     github: "https://github.com/bs23-training-team/bs23-training-workspace",
     live: "https://bs23-web.vercel.app",
-    deploymentNote: "Sign-in required: accounts are created by a PM. Screenshot shows the public sign-in page.",
+    deploymentNote: "Sign-in required: accounts are created by a PM. Screenshots use demo data, with names replaced.",
     status: "In Progress / Active",
     featured: true,
     hasLiveDemo: true,
@@ -63,6 +63,18 @@ export const projects: Project[] = [
       "Reports and gamification"
     ],
     screenshots: [
+      {
+        src: img("bs23-pm-dashboard.webp"),
+        alt: "BS23 PM dashboard with user counts, attendance rate and a sector growth analytics line chart for Frontend, Backend, Full-Stack and SQA",
+        width: 1400,
+        height: 761
+      },
+      {
+        src: img("bs23-trainee-dashboard.webp"),
+        alt: "BS23 trainee dashboard showing courses and learning progress, assessment results and an attendance overview",
+        width: 1400,
+        height: 763
+      },
       {
         src: img("bs23-signin.webp"),
         alt: "BS23 Training Workspace sign-in page with the tagline 'A space to learn. A place to grow.' and a work email and password form",
