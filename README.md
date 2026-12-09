@@ -51,5 +51,5 @@ Pushes to `main` build the site and deploy it to GitHub Pages (`.github/workflow
 ## Contact
 
 - Email: isfaksikder2001@gmail.com
-- LinkedIn: [linkedin.com/in/isfak-sikder-0680ab336](https://linkedin.com/in/isfak-sikder-0680ab336)
+- LinkedIn: [linkedin.com/in/muhammad-isfak-0680ab336](https://linkedin.com/in/muhammad-isfak-0680ab336)
 - GitHub: [github.com/isfak1537](https://github.com/isfak1537)
