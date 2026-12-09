@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Calendar, CheckCircle2 } from "lucide-react";
-import { timelineMilestones } from "../../data/timeline";
+import { timelineMilestones, learnings } from "../../data/timeline";
 
 export default function Timeline() {
   return (
@@ -36,7 +36,7 @@ export default function Timeline() {
 
             return (
               <motion.div
-                key={item.year}
+                key={`${item.year}-${item.title}`}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -96,6 +96,30 @@ export default function Timeline() {
               </motion.div>
             );
           })}
+        </div>
+      </div>
+
+      <div className="mt-20">
+        <div className="text-center">
+          <span className="text-[10px] font-semibold tracking-widest uppercase text-black/50 block mb-2">
+            Oct – Dec 2026
+          </span>
+          <h3 className="text-xl lg:text-2xl font-light text-black">
+            What I <span className="font-semibold">Learned</span>
+          </h3>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {learnings.map((l) => (
+            <div
+              key={l.title}
+              className="rounded-2xl border border-black/15 bg-white/95 p-5 shadow-sm transition-all duration-300 hover:border-black/35 hover:shadow-xl hover:-translate-y-1"
+            >
+              <h4 className="text-sm font-semibold text-black">{l.title}</h4>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#71717A] font-light">
+                {l.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

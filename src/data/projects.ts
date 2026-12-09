@@ -34,16 +34,19 @@ export const projects: Project[] = [
     id: 1,
     title: "BS23 Training Workspace",
     summary:
-      "Team-built workspace for PM-managed training and the trainee learning journey.",
+      "Team workspace for PM-managed training and the trainee learning journey; I led the first production pilot.",
     description:
       "One workspace for PM-managed training and the trainee learning journey: skill assessment, learning roadmap, daily sprints, attendance, reports and gamification. A team monorepo with a Next.js web app and a NestJS API.",
     problem:
       "Give PMs and trainees one workspace for managing training and following the learning journey, from skill assessment and roadmap to daily sprints, attendance and reports.",
     built: [
-      "Owner of the Policy module and the Final Assessment module within the team monorepo",
-      "Pull request reviewer for the team",
+      "DevOps engineer (E11): created the GitHub org and monorepo with branch rulesets and a workflow that works on macOS and Windows",
+      "Sole PR reviewer and migration owner; consolidated 10 module owners' Prisma schemas into one schema and init migration (PR #12)",
+      "Added an approval gate in front of migrations to the shared Neon dev database",
+      "Team leader from early December; released v1.0.0 (pilot) on Dec 7 from develop to main",
+      "Owner of the Policy and Final Assessment modules"
     ],
-    role: "Contributor: PR reviewer, and owner of the Policy and Final Assessment modules",
+    role: "DevOps engineer (E11), sole PR reviewer and migration owner, later team leader of an 11-member team; owner of the Policy and Final Assessment modules",
     category: "Full Stack / Team Project",
     technologies: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Turborepo"],
     github: "https://github.com/bs23-training-team/bs23-training-workspace",
@@ -96,7 +99,8 @@ export const projects: Project[] = [
       "Collection form, moderation inbox (approve, publish, unpublish) and a public Wall",
       "Embeddable widget built with vanilla TypeScript and Shadow DOM, served as a versioned file",
       "Built-in MCP endpoint so an AI agent can work on one workspace with the owner's permission",
-      "Docker Compose setup, Playwright end-to-end tests and a Vercel deployment"
+      "Docker Compose setup, Playwright end-to-end tests and a Vercel deployment with Postgres",
+      "Built with a Claude Code agentic workflow, guided by a rewritten PRD, SRS and build-order plan; MVP finished Nov 1"
     ],
     role: "Solo developer (sole contributor to the repository)",
     category: "Full Stack / SaaS",
