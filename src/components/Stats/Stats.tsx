@@ -16,10 +16,10 @@ const statsData: StatItem[] = [
   {
     id: "projects",
     icon: Code,
-    value: 7,
+    value: 9,
     suffix: "+",
     label: "Projects Engineered",
-    sublabel: "5 live deployments on Vercel"
+    sublabel: "8 live demos"
   },
   {
     id: "technologies",
