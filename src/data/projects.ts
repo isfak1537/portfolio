@@ -215,7 +215,7 @@ export const projects: Project[] = [
     id: 4,
     title: "AI Career Anxiety Prediction System",
     description:
-      "Undergraduate research decision-support system featuring a leak-safe comparative machine learning pipeline, SHAP explainability, and an interactive dual-engine web application analyzing AI workforce disruption perceptions across 2,036 university students.",
+      "Undergraduate research decision-support system featuring a leak-safe comparative machine learning pipeline, SHAP explainability, and an interactive dual-engine web application analyzing AI workforce disruption perceptions across 3,156 undergraduate survey responses.",
     category: "Machine Learning / Explainable AI",
     technologies: ["Python", "Scikit-Learn", "SHAP", "FastAPI", "JavaScript", "Vercel"],
     github: "https://github.com/isfak1537/AI-Career-Anxiety-System",
