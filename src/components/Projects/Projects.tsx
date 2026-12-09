@@ -48,7 +48,7 @@ function ProjectCard({ project, onSelect }: CardProps) {
               </h3>
 
               <p className="text-black/60 text-sm mt-3 line-clamp-3 font-light leading-relaxed">
-                {project.description}
+                {project.summary ?? project.description}
               </p>
 
               <div className="flex flex-wrap gap-1.5 mt-4">
@@ -68,7 +68,12 @@ function ProjectCard({ project, onSelect }: CardProps) {
                 View Details →
               </span>
 
-              <div className="flex gap-2">
+              <div className="flex gap-2 items-center">
+                {!project.live && (
+                  <span className="text-[10px] font-medium text-black/50 border border-black/20 rounded-full px-2 py-1">
+                    {project.demoVideo ? "Not deployed — demo video" : "Not deployed"}
+                  </span>
+                )}
                 {project.live && (
                   <a
                     href={project.live}
@@ -147,6 +152,61 @@ function ProjectModal({
           {project.description}
         </p>
 
+        {project.problem && (
+          <>
+            <h4 className="text-[11px] font-semibold tracking-widest uppercase text-black/50 mb-2">
+              Problem
+            </h4>
+            <p className="text-black/70 text-sm mb-6 font-light leading-relaxed">
+              {project.problem}
+            </p>
+          </>
+        )}
+
+        {project.built && (
+          <>
+            <h4 className="text-[11px] font-semibold tracking-widest uppercase text-black/50 mb-3">
+              What I Built
+            </h4>
+            <ul className="space-y-2 mb-6 list-disc pl-5 text-xs sm:text-sm text-black/70 font-light">
+              {project.built.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {project.role && (
+          <p className="text-sm text-black/70 mb-6">
+            <span className="text-[11px] font-semibold tracking-widest uppercase text-black/50 mr-2">
+              My Role
+            </span>
+            {project.role}
+          </p>
+        )}
+
+        {project.screenshots && project.screenshots.length > 0 && (
+          <>
+            <h4 className="text-[11px] font-semibold tracking-widest uppercase text-black/50 mb-3">
+              Screenshots
+            </h4>
+            <div className="flex gap-3 overflow-x-auto scrollbar-hide snap-x snap-mandatory mb-6 -mx-1 px-1">
+              {project.screenshots.map((s) => (
+                <img
+                  key={s.src}
+                  src={s.src}
+                  alt={s.alt}
+                  width={s.width}
+                  height={s.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="snap-start shrink-0 h-44 sm:h-52 w-auto max-w-[85%] object-cover object-top rounded-lg border border-black/10"
+                />
+              ))}
+            </div>
+          </>
+        )}
+
         <h4 className="text-[11px] font-semibold tracking-widest uppercase text-black/50 mb-3">
           Architecture & Highlights
         </h4>
@@ -176,7 +236,30 @@ function ProjectModal({
           ))}
         </div>
 
-        <div className="flex gap-3">
+        {project.deploymentNote && (
+          <p className="text-xs text-black/50 font-light mb-4">
+            {project.deploymentNote}
+          </p>
+        )}
+
+        <div className="flex flex-col sm:flex-row gap-3">
+          {!project.live && (
+            <span className="flex-1 flex items-center justify-center py-3 rounded-xl bg-black/[0.05] text-black/60 text-sm font-semibold">
+              {project.demoVideo ? "Not deployed — demo video" : "Not deployed"}
+            </span>
+          )}
+          {project.demoVideo && (
+            <motion.a
+              href={project.demoVideo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-black text-white text-sm font-semibold"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <TbExternalLink size={16} /> Demo Video
+            </motion.a>
+          )}
           {project.live && (
             <motion.a
               href={project.live}

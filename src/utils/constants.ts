@@ -24,5 +24,5 @@ export const PERSONAL_INFO = {
     "Cloud Learner"
   ],
   bio: "A software engineer focused on building scalable software, enterprise applications, modern web platforms, automation workflows, and cloud-native systems.",
-  resumePath: "/resume/Isfak_CV_MAIN.pdf"
+  resumePath: `${import.meta.env.BASE_URL}resume/Isfak_CV_MAIN.pdf`
 };

@@ -14,6 +14,6 @@ export const contactInfo: ContactInfo = {
   github: "https://github.com/isfak1537",
   linkedin: "https://www.linkedin.com/in/isfak-sikder-0680ab336/",
   location: "Dhaka, Bangladesh",
-  resumeUrl: "/resume/Isfak_CV_MAIN.pdf",
+  resumeUrl: `${import.meta.env.BASE_URL}resume/Isfak_CV_MAIN.pdf`,
   portfolioUrl: "https://isfak1537.github.io/portfolio/"
 };
