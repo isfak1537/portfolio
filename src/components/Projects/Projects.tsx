@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TbExternalLink, TbX } from "react-icons/tb";
+import { TbExternalLink, TbX, TbChevronLeft, TbChevronRight } from "react-icons/tb";
 import { BsGithub } from "react-icons/bs";
 import Tilt from "react-parallax-tilt";
 import { projects, type Project } from "../../data/projects";
@@ -292,6 +292,28 @@ function ProjectModal({
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateArrows = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener("resize", updateArrows);
+    return () => window.removeEventListener("resize", updateArrows);
+  }, [updateArrows]);
+
+  const scrollByCards = (dir: 1 | -1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 320), behavior: "smooth" });
+  };
 
   useEffect(() => {
     document.body.style.overflow = selected ? "hidden" : "";
@@ -315,13 +337,40 @@ export default function Projects() {
               </h2>
             </div>
             <p className="text-black/50 text-sm max-w-xs font-light">
-              Swipe to explore my work.
+              Swipe or use the arrows to explore my work.
             </p>
           </div>
         </div>
 
         <div className="px-5 lg:px-24 mx-auto max-w-7xl">
-          <div className="overflow-x-auto scrollbar-hide py-3">
+          <div className="hidden lg:flex justify-end gap-2 mb-2">
+            <button
+              type="button"
+              onClick={() => scrollByCards(-1)}
+              disabled={!canPrev}
+              aria-label="Scroll projects left"
+              className="p-2.5 rounded-full border border-black/30 text-black transition-all duration-300 hover:bg-black hover:text-white hover:border-black disabled:opacity-30 disabled:pointer-events-none"
+            >
+              <TbChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCards(1)}
+              disabled={!canNext}
+              aria-label="Scroll projects right"
+              className="p-2.5 rounded-full border border-black/30 text-black transition-all duration-300 hover:bg-black hover:text-white hover:border-black disabled:opacity-30 disabled:pointer-events-none"
+            >
+              <TbChevronRight size={18} />
+            </button>
+          </div>
+          <div
+            ref={scrollerRef}
+            onScroll={updateArrows}
+            tabIndex={0}
+            role="region"
+            aria-label="Projects, scroll horizontally"
+            className="overflow-x-auto scrollbar-hide py-3 focus:outline-none"
+          >
             <div className="flex gap-5 lg:gap-6 pb-6 pr-6">
               {projects.map((p) => (
                 <ProjectCard key={p.id} project={p} onSelect={setSelected} />
